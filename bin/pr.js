@@ -3,13 +3,12 @@ import fs from "fs/promises";
 import prettyBytes from 'pretty-bytes';
 import {gzipSize} from 'gzip-size';
 import {getBlobHistory} from './repo.js';
-
 const generateFileReport = async (files) => {
   const stat = {};
-
+  // new 
   for(const [name, file] of Object.entries(files)) {
     const commits = await getBlobHistory(file);
-
+    // new 
     stat[file] = {
       name,
       size: (await fs.stat(file)).size,
@@ -21,7 +20,7 @@ const generateFileReport = async (files) => {
   }
 
   return stat;
-}
+};
 
 const generateBody = async ({files, template = './templates/pr.hbs'} = {}) => {
   const data = {
