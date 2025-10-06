@@ -9,59 +9,39 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const CONTRIBUTORS_TEMPLATE = path.resolve(__dirname, '../templates/contributors.hbs');
 const PRS_TEMPLATE = path.resolve(__dirname, '../templates/prs.hbs');
-
+console.log(CONTRIBUTORS_TEMPLATE);
 const injectSection = async (name, contributorsRE, injector, infile = '../CHANGELOG.md') => {
   console.log(colorize()`Checking ${name} sections in ${infile}`);
-
   infile = path.resolve(__dirname, infile);
-
   const content = String(await fs.readFile(infile));
   const headerRE = /^#+\s+\[([-_\d.\w]+)].+?$/mig;
-
   let tag;
   let index = 0;
   let isFirstTag = true;
-
   const newContent = await asyncReplace(content, headerRE, async (match, nextTag, offset) => {
     const releaseContent = content.slice(index, offset);
-
     const hasSection = contributorsRE.test(releaseContent);
-
     const currentTag = tag;
-
     tag = nextTag;
     index = offset + match.length;
-
     if(currentTag) {
       if (hasSection) {
         console.log(colorize()`[${currentTag}]: ✓ OK`);
       } else {
         const target = isFirstTag && (!await getTagRef(currentTag)) ? '' : currentTag;
-
         console.log(colorize()`[${currentTag}]: ❌ MISSED` + (!target ? ' (UNRELEASED)' : ''));
-
         isFirstTag = false;
-
         console.log(`Generating section...`);
-
         const section = await injector(target);
-
         if (!section) {
           return match;
         }
-
         console.log(colorize()`\nRENDERED SECTION [${name}] for [${currentTag}]:`);
-        console.log('-------------BEGIN--------------\n');
-        console.log(section);
-        console.log('--------------END---------------\n');
-
         return section + '\n' + match;
       }
     }
-
     return match;
   });
-
   await fs.writeFile(infile, newContent);
 }
 
@@ -76,3 +56,4 @@ await injectSection(
   /^\s*### Contributors/mi,
   (tag) => renderContributorsList(tag, CONTRIBUTORS_TEMPLATE)
 );
+// new 

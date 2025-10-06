@@ -14,6 +14,7 @@ function listDirs(root) {
   const files = fs.readdirSync(root);
   const dirs = [];
 
+  console.log(files);
   for (let i = 0, l = files.length; i < l; i++) {
     const file = files[i];
     if (file[0] !== '.') {
@@ -23,9 +24,9 @@ function listDirs(root) {
       }
     }
   }
-
   return dirs;
 }
+
 
 function getIndexTemplate() {
   const links = dirs.map(function (dir) {
@@ -33,6 +34,7 @@ function getIndexTemplate() {
     return '<li onclick="document.location=\'' + url + '\'"><a href="' + url + '">' + url + '</a></li>';
   });
 
+  console.log(links);
   return (
     '<!doctype html>' +
     '<html>' +

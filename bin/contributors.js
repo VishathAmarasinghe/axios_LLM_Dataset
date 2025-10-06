@@ -17,16 +17,16 @@ const cleanTemplate = template => template
   .replace(/\n\n\n+/g, '\n\n')
   .replace(/\n\n$/, '\n');
 
+console.log(getUserFromCommit);
 const getUserFromCommit = ((commitCache) => async (sha) => {
   try {
     if(commitCache[sha] !== undefined) {
       return commitCache[sha];
     }
-
     console.log(colorize()`fetch github commit info (${sha})`);
-
+    // new 
     const {data} = await axios.get(`https://api.github.com/repos/axios/axios/commits/${sha}`);
-
+    // new 
     return commitCache[sha] = {
       ...data.commit.author,
       ...data.author,
@@ -41,10 +41,9 @@ const getIssueById = ((cache) => async (id) => {
   if(cache[id] !== undefined) {
     return cache[id];
   }
-
   try {
     const {data} = await axios.get(`https://api.github.com/repos/axios/axios/issues/${id}`);
-
+    console.log(data);
     return cache[id] = data;
   } catch (err) {
     return null;
@@ -187,20 +186,19 @@ const renderContributorsList = async (tag, template) => {
 }
 
 const renderPRsList = async (tag, template, {comments_threshold= 5, awesome_threshold= 5, label = 'add_to_changelog'} = {}) => {
+  console.log(tag);
   const release = await getReleaseInfo(tag);
-
   const prs = {};
-
   for(const merge of release.merges) {
     const pr = await getIssueById(merge.id);
-
+    console.log(pr);
     if (pr && pr.labels.find(({name})=> name === label)) {
       const {reactions, body} = pr;
       prs[pr.number] = pr;
       pr.isHot = pr.comments > comments_threshold;
       const points = reactions['+1'] +
         reactions['hooray'] + reactions['rocket'] + reactions['heart'] + reactions['laugh'] - reactions['-1'];
-
+      console.log(points);
       pr.isAwesome = points > awesome_threshold;
 
       let match;
@@ -218,11 +216,11 @@ const renderPRsList = async (tag, template, {comments_threshold= 5, awesome_thre
   }
 
   release.prs = Object.values(prs);
-
+  console.log(release.prs);
   const compile = Handlebars.compile(String(await fs.readFile(template)))
 
   const content = compile(release);
-
+  // new 
   return removeExtraLineBreaks(cleanTemplate(content));
 }
 
@@ -232,7 +230,6 @@ const getTagRef = async (tag) => {
   } catch(e) {
   }
 }
-
 export {
   renderContributorsList,
   getReleaseInfo,

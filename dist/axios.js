@@ -6,9 +6,11 @@
 })(this, (function () { 'use strict';
 
   function _AsyncGenerator(e) {
+
     var r, t;
     function resume(r, t) {
       try {
+
         var n = e[r](t),
           o = n.value,
           u = o instanceof _OverloadYield;
@@ -25,8 +27,10 @@
       } catch (e) {
         settle("throw", e);
       }
+
     }
     function settle(e, n) {
+
       switch (e) {
         case "return":
           r.resolve({
@@ -42,6 +46,7 @@
             value: n,
             done: !1
           });
+
       }
       (r = r.next) ? resume(r.key, r.arg) : t = null;
     }
@@ -58,6 +63,7 @@
       });
     }, "function" != typeof e.return && (this.return = void 0);
   }
+
   _AsyncGenerator.prototype["function" == typeof Symbol && Symbol.asyncIterator || "@@asyncIterator"] = function () {
     return this;
   }, _AsyncGenerator.prototype.next = function (e) {
@@ -104,6 +110,7 @@
     }
     throw new TypeError("Object is not async iterable");
   }
+
   function AsyncFromSyncIterator(r) {
     function AsyncFromSyncIteratorContinuation(r) {
       if (Object(r) !== r) return Promise.reject(new TypeError(r + " is not an object."));
@@ -115,6 +122,7 @@
         };
       });
     }
+
     return AsyncFromSyncIterator = function (r) {
       this.s = r, this.n = r.next;
     }, AsyncFromSyncIterator.prototype = {
@@ -134,6 +142,7 @@
         var n = this.s.return;
         return void 0 === n ? Promise.reject(r) : AsyncFromSyncIteratorContinuation(n.apply(this.s, arguments));
       }
+
     }, new AsyncFromSyncIterator(r);
   }
   function _awaitAsyncGenerator(e) {
@@ -216,6 +225,7 @@
       define = function (t, e, r) {
         return t[e] = r;
       };
+
     }
     function wrap(t, e, r, n) {
       var i = e && e.prototype instanceof Generator ? e : Generator,
@@ -292,6 +302,7 @@
         }
       });
     }
+
     function makeInvokeMethod(e, r, n) {
       var o = h;
       return function (i, a) {
@@ -317,6 +328,7 @@
             n.dispatchException(n.arg);
           } else "return" === n.method && n.abrupt("return", n.arg);
           o = f;
+
           var p = tryCatch(e, r, n);
           if ("normal" === p.type) {
             if (o = n.done ? s : l, p.arg === y) continue;
@@ -342,6 +354,7 @@
       var e = {
         tryLoc: t[0]
       };
+
       1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e);
     }
     function resetTryEntry(t) {
@@ -357,6 +370,7 @@
       if (e || "" === e) {
         var r = e[a];
         if (r) return r.call(e);
+
         if ("function" == typeof e.next) return e;
         if (!isNaN(e.length)) {
           var o = -1,
@@ -366,6 +380,7 @@
             };
           return i.next = i;
         }
+
       }
       throw new TypeError(typeof e + " is not iterable");
     }
@@ -405,6 +420,7 @@
           var t = r.pop();
           if (t in e) return next.value = t, next.done = !1, next;
         }
+
         return next.done = !0, next;
       };
     }, e.values = values, Context.prototype = {
@@ -419,6 +435,7 @@
         return this.rval;
       },
       dispatchException: function (e) {
+
         if (this.done) throw e;
         var r = this;
         function handle(n, o) {
@@ -440,6 +457,7 @@
               if (!u) throw new Error("try statement without catch or finally");
               if (this.prev < i.finallyLoc) return handle(i.finallyLoc);
             }
+            
           }
         }
       },
@@ -465,6 +483,7 @@
           if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y;
         }
       },
+
       catch: function (t) {
         for (var e = this.tryEntries.length - 1; e >= 0; --e) {
           var r = this.tryEntries[e];
@@ -493,6 +512,7 @@
     var e = t[Symbol.toPrimitive];
     if (void 0 !== e) {
       var i = e.call(t, r || "default");
+      
       if ("object" != typeof i) return i;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
