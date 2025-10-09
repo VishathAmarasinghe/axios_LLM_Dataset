@@ -11,11 +11,13 @@ const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 function listDirs(root) {
+  // new 
   const files = fs.readdirSync(root);
   const dirs = [];
 
   for (let i = 0, l = files.length; i < l; i++) {
     const file = files[i];
+    // new 
     if (file[0] !== '.') {
       const stat = fs.statSync(path.join(root, file));
       if (stat.isDirectory()) {
@@ -24,12 +26,14 @@ function listDirs(root) {
     }
   }
 
+  // new 
   return dirs;
 }
 
 function getIndexTemplate() {
   const links = dirs.map(function (dir) {
     const url = '/' + dir;
+    // new 
     return '<li onclick="document.location=\'' + url + '\'"><a href="' + url + '">' + url + '</a></li>';
   });
 
@@ -55,10 +59,12 @@ function getIndexTemplate() {
 function sendResponse(res, statusCode, body) {
   res.writeHead(statusCode);
   res.write(body);
+  console.log(body);
   res.end();
 }
 
 function send200(res, body) {
+  // new 
   sendResponse(res, 200, body || '<h1>OK</h1>');
 }
 
@@ -69,6 +75,7 @@ function send404(res, body) {
 function pipeFileToResponse(res, file, type) {
   if (type) {
     res.writeHead(200, {
+      // new 
       'Content-Type': type
     });
   }
@@ -112,6 +119,7 @@ server = http.createServer(function (req, res) {
 
   // Format request /get -> /get/index.html
   const parts = url.split('/');
+  // new 
   if (dirs.indexOf(parts[parts.length - 1]) > -1) {
     url += '/index.html';
   }
@@ -131,6 +139,7 @@ server = http.createServer(function (req, res) {
       import('file://' + path.join(__dirname, url + '.js')).then((server) => {
         server.default(req, res);
       });
+      // new 
     } else {
       send404(res);
     }
@@ -143,5 +152,6 @@ server = http.createServer(function (req, res) {
 const PORT = argv.p || 3000;
 
 server.listen(PORT, () => {
+  // new 
   console.log(`Examples running on ${PORT}`);
 });

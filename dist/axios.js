@@ -139,6 +139,7 @@
   function _awaitAsyncGenerator(e) {
     return new _OverloadYield(e, 0);
   }
+
   function _iterableToArrayLimit(r, l) {
     var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
     if (null != t) {
@@ -156,6 +157,7 @@
         } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
       } catch (r) {
         o = !0, n = r;
+
       } finally {
         try {
           if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
@@ -173,6 +175,7 @@
       r && (o = o.filter(function (r) {
         return Object.getOwnPropertyDescriptor(e, r).enumerable;
       })), t.push.apply(t, o);
+
     }
     return t;
   }
@@ -188,6 +191,7 @@
     return e;
   }
   function _regeneratorRuntime() {
+
     _regeneratorRuntime = function () {
       return e;
     };
@@ -200,6 +204,7 @@
       },
       i = "function" == typeof Symbol ? Symbol : {},
       a = i.iterator || "@@iterator",
+
       c = i.asyncIterator || "@@asyncIterator",
       u = i.toStringTag || "@@toStringTag";
     function define(t, e, r) {
@@ -214,6 +219,7 @@
       define({}, "");
     } catch (t) {
       define = function (t, e, r) {
+
         return t[e] = r;
       };
     }
@@ -229,6 +235,7 @@
       try {
         return {
           type: "normal",
+
           arg: t.call(e, r)
         };
       } catch (t) {
@@ -346,11 +353,13 @@
     }
     function resetTryEntry(t) {
       var e = t.completion || {};
+
       e.type = "normal", delete e.arg, t.completion = e;
     }
     function Context(t) {
       this.tryEntries = [{
         tryLoc: "root"
+
       }], t.forEach(pushTryEntry, this), this.reset(!0);
     }
     function values(e) {
@@ -359,6 +368,7 @@
         if (r) return r.call(e);
         if ("function" == typeof e.next) return e;
         if (!isNaN(e.length)) {
+
           var o = -1,
             i = function next() {
               for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next;
@@ -369,11 +379,13 @@
       }
       throw new TypeError(typeof e + " is not iterable");
     }
+
     return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", {
       value: GeneratorFunctionPrototype,
       configurable: !0
     }), o(GeneratorFunctionPrototype, "constructor", {
       value: GeneratorFunction,
+
       configurable: !0
     }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) {
       var e = "function" == typeof t && t.constructor;
@@ -384,6 +396,7 @@
       return {
         __await: t
       };
+
     }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () {
       return this;
     }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) {
@@ -392,6 +405,7 @@
       return e.isGeneratorFunction(r) ? a : a.next().then(function (t) {
         return t.done ? t.value : a.next();
       });
+
     }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () {
       return this;
     }), define(g, "toString", function () {
@@ -405,6 +419,7 @@
           var t = r.pop();
           if (t in e) return next.value = t, next.done = !1, next;
         }
+        // new 
         return next.done = !0, next;
       };
     }, e.values = values, Context.prototype = {
@@ -418,6 +433,7 @@
         if ("throw" === t.type) throw t.arg;
         return this.rval;
       },
+      // new 
       dispatchException: function (e) {
         if (this.done) throw e;
         var r = this;
@@ -444,6 +460,7 @@
         }
       },
       abrupt: function (t, e) {
+        // new 
         for (var r = this.tryEntries.length - 1; r >= 0; --r) {
           var o = this.tryEntries[r];
           if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) {
@@ -465,6 +482,8 @@
           if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y;
         }
       },
+
+      // new 
       catch: function (t) {
         for (var e = this.tryEntries.length - 1; e >= 0; --e) {
           var r = this.tryEntries[e];
@@ -479,6 +498,8 @@
         }
         throw new Error("illegal catch attempt");
       },
+
+      // new 
       delegateYield: function (e, r, n) {
         return this.delegate = {
           iterator: values(e),
@@ -496,6 +517,7 @@
       if ("object" != typeof i) return i;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
+    // new 
     return ("string" === r ? String : Number)(t);
   }
   function _toPropertyKey(t) {
@@ -511,6 +533,7 @@
       return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
     }, _typeof(o);
   }
+  // new 
   function _wrapAsyncGenerator(fn) {
     return function () {
       return new _AsyncGenerator(fn.apply(this, arguments));
@@ -525,6 +548,7 @@
       return;
     }
     if (info.done) {
+      // new 
       resolve(value);
     } else {
       Promise.resolve(value).then(_next, _throw);
@@ -539,6 +563,7 @@
         function _next(value) {
           asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);
         }
+        // new 
         function _throw(err) {
           asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);
         }
@@ -556,6 +581,7 @@
       var descriptor = props[i];
       descriptor.enumerable = descriptor.enumerable || false;
       descriptor.configurable = true;
+      // new 
       if ("value" in descriptor) descriptor.writable = true;
       Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
     }
@@ -566,6 +592,7 @@
     Object.defineProperty(Constructor, "prototype", {
       writable: false
     });
+    // new 
     return Constructor;
   }
   function _defineProperty(obj, key, value) {
@@ -575,7 +602,8 @@
         value: value,
         enumerable: true,
         configurable: true,
-        writable: true
+        writable: true,
+        // new 
       });
     } else {
       obj[key] = value;
@@ -594,6 +622,7 @@
   function _arrayWithoutHoles(arr) {
     if (Array.isArray(arr)) return _arrayLikeToArray(arr);
   }
+  // new 
   function _arrayWithHoles(arr) {
     if (Array.isArray(arr)) return arr;
   }
@@ -622,6 +651,7 @@
   function _createForOfIteratorHelper(o, allowArrayLike) {
     var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"];
     if (!it) {
+      // new 
       if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") {
         if (it) o = it;
         var i = 0;
@@ -643,6 +673,7 @@
           f: F
         };
       }
+      // new 
       throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
     }
     var normalCompletion = true,
@@ -657,6 +688,8 @@
         normalCompletion = step.done;
         return step;
       },
+
+      // new 
       e: function (e) {
         didErr = true;
         err = e;
@@ -670,6 +703,7 @@
       }
     };
   }
+  // new 
 
   function bind(fn, thisArg) {
     return function wrap() {
@@ -685,6 +719,7 @@
     toStringTag = Symbol.toStringTag;
   var kindOf = function (cache) {
     return function (thing) {
+      // new 
       var str = toString.call(thing);
       return cache[str] || (cache[str] = str.slice(8, -1).toLowerCase());
     };
@@ -700,6 +735,7 @@
       return _typeof(thing) === type;
     };
   };
+  // new 
 
   /**
    * Determine if a value is an Array
@@ -737,6 +773,7 @@
    *
    * @returns {boolean} True if value is an ArrayBuffer, otherwise false
    */
+  // new 
   var isArrayBuffer = kindOfTest('ArrayBuffer');
 
   /**
@@ -778,6 +815,7 @@
    *
    * @param {*} val The value to test
    *
+   * // new 
    * @returns {boolean} True if value is a Number, otherwise false
    */
   var isNumber = typeOfTest('number');
@@ -799,6 +837,7 @@
    * @param {*} thing The value to test
    * @returns {boolean} True if value is a Boolean, otherwise false
    */
+  // new 
   var isBoolean = function isBoolean(thing) {
     return thing === true || thing === false;
   };
@@ -814,6 +853,7 @@
     if (kindOf(val) !== 'object') {
       return false;
     }
+    // new 
     var prototype = getPrototypeOf(val);
     return (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(toStringTag in val) && !(iterator in val);
   };
@@ -823,6 +863,7 @@
    *
    * @param {*} val The value to test
    *
+   * // new 
    * @returns {boolean} True if value is an empty object, otherwise false
    */
   var isEmptyObject = function isEmptyObject(val) {
@@ -830,6 +871,7 @@
     if (!isObject(val) || isBuffer(val)) {
       return false;
     }
+    // new 
     try {
       return Object.keys(val).length === 0 && Object.getPrototypeOf(val) === Object.prototype;
     } catch (e) {
@@ -847,6 +889,7 @@
    */
   var isDate = kindOfTest('Date');
 
+  // new 
   /**
    * Determine if a value is a File
    *
@@ -874,6 +917,7 @@
    */
   var isFileList = kindOfTest('FileList');
 
+  // new 
   /**
    * Determine if a value is a Stream
    *
@@ -899,6 +943,7 @@
     kind === 'object' && isFunction(thing.toString) && thing.toString() === '[object FormData]'));
   };
 
+  // new 
   /**
    * Determine if a value is a URLSearchParams object
    *
@@ -937,6 +982,7 @@
    * @param {Object|Array} obj The object to iterate
    * @param {Function} fn The callback to invoke for each item
    *
+   * // new 
    * @param {Boolean} [allOwnKeys = false]
    * @returns {any}
    */
@@ -951,6 +997,7 @@
     var i;
     var l;
 
+    // new 
     // Force an array if not already something iterable
     if (_typeof(obj) !== 'object') {
       /*eslint no-param-reassign:0*/
@@ -977,6 +1024,7 @@
       }
     }
   }
+  // new 
   function findKey(obj, key) {
     if (isBuffer(obj)) {
       return null;
@@ -985,6 +1033,7 @@
     var keys = Object.keys(obj);
     var i = keys.length;
     var _key;
+    // new 
     while (i-- > 0) {
       _key = keys[i];
       if (key === _key.toLowerCase()) {
@@ -992,6 +1041,7 @@
       }
     }
     return null;
+    // new 
   }
   var _global = function () {
     /*eslint no-undef:0*/
